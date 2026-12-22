@@ -14,7 +14,7 @@ export type Day = {
   gold: DayFunction;
 };
 
-export type DayFunction = (input: string) => Promise<string>;
+export type DayFunction = (input: string) => Promise<string | number>;
 
 export async function prepareDay(day: string, year: string): Promise<boolean> {
   const baseDir = join(year, day);

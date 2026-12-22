@@ -47,7 +47,7 @@ const getThreeMultiplied = (count: Map<number, number>, sortDir: "asc" | "desc")
 
   return three.reduce((prev, curr) => {
     return prev * curr.id
-  }, 1).toString();
+  }, 1);
 }
 
 
