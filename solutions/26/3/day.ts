@@ -54,6 +54,11 @@ const regularSquareDetection = (grid: string[][]) => {
 const rotatedSquareDetection = (grid: string[][]) => {
   let squareCount = 0;
 
+  const treePositions: number[][] = [];
+  for (let y = 0; y < grid.length; y++) {
+    treePositions.push(indexOfAll(grid[y]!, TREE));
+  }
+
   for (let y = 0; y < grid.length - 1; y++) {
     for (let x = 1; x < grid[y]!.length - 1; x++) {
       if (grid[y]![x] === EMPTY) {
@@ -64,7 +69,7 @@ const rotatedSquareDetection = (grid: string[][]) => {
       let y1 = y;
 
       for (let y2 = y1 + 1; y2 < grid.length - 1; y2++) {
-        const trees = indexOfAll(grid[y2]!, TREE).filter(treeIndex => treeIndex !== x1);
+        const trees = treePositions[y2]!.filter(treeIndex => treeIndex !== x1);
         if (trees.length === 0) {
           continue;
         }
