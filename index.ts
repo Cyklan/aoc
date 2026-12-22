@@ -6,7 +6,7 @@ import { parseArgs } from "util";
 await setup();
 
 const {
-  values: { day, year, level },
+  values: { day, year, level, bench },
 } = parseArgs({
   args: Bun.argv,
   options: {
@@ -25,6 +25,11 @@ const {
       short: "l",
       default: "silver",
     },
+    bench: {
+      type: "boolean",
+      short: "b",
+      default: false,
+    }
   },
   strict: true,
   allowPositionals: true,
@@ -36,4 +41,4 @@ if (await prepareDay(day, year)) {
   process.exit(0);
 }
 
-await execute(day, year, level as ExecutionLevel);
+await execute(day, year, level as ExecutionLevel, bench);
